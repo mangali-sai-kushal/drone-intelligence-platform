@@ -1,0 +1,66 @@
+.tactical-map-legend {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(10, 10, 15, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  border-radius: 8px;
+  padding: 12px 16px;
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+.tactical-map-legend h4 {
+  margin: 0 0 10px 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9ca3af;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+  padding-bottom: 6px;
+}
+
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.l-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.l-icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.drone-icon {
+  background: #3b82f6;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #3b82f6;
+}
+
+.alert-icon {
+  border: 2px dashed rgba(239, 68, 68, 0.8);
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.veh-icon, .per-icon, .threat-icon {
+  font-size: 14px;
+}
+
+.l-text {
+  font-size: 12px;
+  color: #d1d5db;
+}

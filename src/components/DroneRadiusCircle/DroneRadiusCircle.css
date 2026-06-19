@@ -1,0 +1,53 @@
+.pulse-anim {
+  animation: svg-pulse 3s infinite ease-in-out;
+  transform-origin: center;
+}
+
+.circle-flash {
+  animation: flash-red 2s;
+}
+
+@keyframes svg-pulse {
+  0% { stroke-opacity: 1; fill-opacity: 0.1; }
+  50% { stroke-opacity: 0.5; fill-opacity: 0.05; }
+  100% { stroke-opacity: 1; fill-opacity: 0.1; }
+}
+
+@keyframes flash-red {
+  0% { fill-opacity: 0.6; stroke-width: 4; }
+  100% { fill-opacity: 0.1; stroke-width: 2; }
+}
+
+.tactical-zone-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 5px rgba(0,0,0,0.8);
+}
+
+.tactical-zone-tooltip .leaflet-tooltip-tip {
+  display: none; /* Hide the arrow */
+}
+
+.tooltip-content {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(2px);
+}
+
+.tooltip-content strong {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: #f59e0b;
+}
+
+.tooltip-content span {
+  font-size: 14px;
+  font-weight: bold;
+}

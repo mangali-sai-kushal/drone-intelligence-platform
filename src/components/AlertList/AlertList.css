@@ -1,0 +1,31 @@
+.alert-list-container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.alert-list-header {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 1.5fr 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-left: 20px; /* Account for the 4px risk strip on cards */
+}
+
+.header-col {
+  /* removed fixed font-size, handled by parent */
+}
+
+.alert-list-body {
+  overflow-y: auto;
+  flex: 1;
+  background-color: var(--sidebar-bg);
+}

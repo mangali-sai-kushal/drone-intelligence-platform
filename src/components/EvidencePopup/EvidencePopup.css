@@ -1,0 +1,122 @@
+/* Override Leaflet Default Popup Styles */
+.leaflet-popup-content-wrapper {
+  background: var(--card-bg) !important;
+  color: #fff !important;
+  border: 1px solid var(--primary) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.8) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: auto !important;
+  min-width: 250px;
+}
+
+.leaflet-popup-tip {
+  background: var(--card-bg) !important;
+  border-top: 1px solid var(--primary);
+  border-left: 1px solid var(--primary);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--text-secondary) !important;
+  top: 8px !important;
+  right: 8px !important;
+}
+
+/* Custom Evidence Popup Content */
+.custom-evidence-popup {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  font-family: 'Inter', sans-serif;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.evidence-id {
+  font-size: 12px;
+  color: #9ca3af;
+  font-family: monospace;
+}
+
+.status-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.status-verified { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.status-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.status-analyzing { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+.popup-body {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.popup-thumbnail {
+  width: 60px;
+  height: 60px;
+  background: #202020;
+  border: 1px solid #333;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.popup-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popup-details p {
+  margin: 0;
+  font-size: 12px;
+  color: #d1d5db;
+}
+
+.popup-details strong {
+  color: #9ca3af;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.popup-footer {
+  display: flex;
+}
+
+.view-evidence-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-evidence-btn:hover {
+  background: rgba(245, 158, 11, 0.1);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+}

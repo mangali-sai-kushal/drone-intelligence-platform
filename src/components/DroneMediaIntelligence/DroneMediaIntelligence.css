@@ -1,0 +1,99 @@
+.drone-media-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.drone-media-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drone-media-card {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drone-media-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drone-id-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drone-id-text {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.drone-status {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--sev-success);
+  background: rgba(16, 185, 129, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.drone-telemetry {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.drone-cam-mode {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.mode-text {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.drone-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.strip-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.strip-img:hover {
+  transform: scale(1.05);
+  border-color: var(--primary);
+}
+
+.drone-media-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.drone-media-actions .btn-sm {
+  flex: 1;
+}

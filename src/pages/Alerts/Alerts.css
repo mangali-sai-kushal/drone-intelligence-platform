@@ -1,0 +1,234 @@
+:root {
+  --bg-color: #050505;
+  --sidebar-bg: #0a0a0a;
+  --card-bg: #111111;
+  --surface-secondary: #171717;
+  --border-color: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  
+  --sev-critical: #ef4444;
+  --sev-warning: #f59e0b;
+  --sev-info: #3b82f6;
+  --sev-success: #10b981;
+  
+  --primary: #f59e0b;
+  --primary-hover: #fbbf24;
+}
+
+.alerts-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  overflow: hidden; /* Prevent scrolling on body, allow overlay to handle it if needed */
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.6; /* Slight opacity so it's not too bright */
+}
+
+.alerts-content-overlay {
+  position: relative;
+  z-index: 1;
+  padding: 32px;
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95));
+  display: flex;
+  flex-direction: column;
+}
+
+/* Command Center Header */
+.command-center-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.title-wrapper {
+  margin-bottom: 8px;
+}
+
+.tech-title {
+  font-size: 32px;
+  margin: 0;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  font-weight: 700;
+}
+
+.tech-subtitle {
+  font-size: 12px;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 4px;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+  padding-bottom: 4px;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin: 0;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  background-color: var(--sev-success);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--sev-success);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.active-drones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+.drone-icon {
+  font-size: 24px;
+}
+
+.drone-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.drone-count {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.drone-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+/* Stats Row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Workspace Layout */
+.workspace-container {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+  height: calc(100vh - 240px); /* Adjust based on header height */
+}
+
+.main-workspace {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.side-workspace {
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+/* Controls */
+.alerts-controls-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.alerts-list-section {
+  flex: 1;
+  overflow: hidden;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Drawer Overlay & Container */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-container {
+  position: absolute;
+  top: 0;
+  right: -50%;
+  width: 45%;
+  min-width: 600px;
+  height: 100%;
+  background-color: var(--sidebar-bg);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  border-left: 1px solid var(--border-color);
+}
+
+.drawer-container.open {
+  right: 0;
+}
+
+/* Hide scrollbar for drawer but allow scrolling */
+.drawer-container::-webkit-scrollbar {
+  width: 0px;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}

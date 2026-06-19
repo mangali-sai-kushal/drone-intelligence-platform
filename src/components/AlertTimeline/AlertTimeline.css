@@ -1,0 +1,107 @@
+.alert-timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.alert-timeline-container h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+.timeline-steps {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 8px;
+}
+
+.timeline-steps::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 13px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 24px;
+}
+
+.timeline-step:last-child {
+  padding-bottom: 0;
+}
+
+.step-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 2px solid var(--text-secondary);
+  z-index: 1;
+  margin-top: 4px;
+  position: relative;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-time {
+  font-family: 'Inter', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.step-label {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Status variants */
+.timeline-step.completed .step-indicator {
+  border-color: var(--sev-success);
+  background: var(--sev-success);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.timeline-step.active .step-indicator {
+  border-color: var(--primary);
+  background: var(--card-bg);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+  animation: pulse-ring 2s infinite;
+}
+
+.timeline-step.active .step-label {
+  color: var(--primary);
+}
+
+.timeline-step.pending .step-indicator {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: transparent;
+}
+
+.timeline-step.pending .step-content {
+  opacity: 0.4;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}

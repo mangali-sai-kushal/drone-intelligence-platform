@@ -1,0 +1,33 @@
+.tactical-map-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.tactical-map-wrapper {
+  position: relative;
+  height: 400px; /* Taller map for tactical view */
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(59, 130, 246, 0.5); /* Blue tactical border */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5) inset;
+}
+
+/* Customizing Leaflet internal styles */
+.leaflet-container {
+  background: #0a0a0f !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* Hide leaflet attribution to make it look like a proprietary military system, 
+   or at least make it subtle */
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.5) !important;
+  color: #6b7280 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #9ca3af !important;
+}

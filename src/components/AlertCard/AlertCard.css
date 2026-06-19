@@ -1,0 +1,125 @@
+.alert-card-wrapper {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  border-left: 4px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.alert-card-wrapper:hover {
+  background-color: var(--surface-secondary);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Left colored risk indicator strip applied to wrapper now */
+.alert-card-wrapper.risk-sev-critical, .alert-card-wrapper.risk-sev-high { border-left-color: var(--sev-critical); }
+.alert-card-wrapper.risk-sev-warning, .alert-card-wrapper.risk-sev-medium { border-left-color: var(--sev-warning); }
+.alert-card-wrapper.risk-sev-info, .alert-card-wrapper.risk-sev-low, .alert-card-wrapper.risk-sev-success { border-left-color: var(--sev-info); }
+
+.alert-card {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr 1.5fr 1.5fr 1fr 1.5fr 1fr 1fr;
+  gap: 16px;
+  padding: 16px;
+  cursor: pointer;
+  align-items: center;
+}
+
+.alert-col {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drone-id-col {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.confidence-col {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Severity Colors */
+.badge.sev-critical, .badge.sev-high { background-color: rgba(239, 68, 68, 0.15); color: var(--sev-critical); border-color: rgba(239, 68, 68, 0.3); }
+.badge.sev-warning, .badge.sev-medium { background-color: rgba(245, 158, 11, 0.15); color: var(--sev-warning); border-color: rgba(245, 158, 11, 0.3); }
+.badge.sev-info { background-color: rgba(59, 130, 246, 0.15); color: var(--sev-info); border-color: rgba(59, 130, 246, 0.3); }
+.badge.sev-low, .badge.sev-success { background-color: rgba(16, 185, 129, 0.15); color: var(--sev-success); border-color: rgba(16, 185, 129, 0.3); }
+
+/* Status Colors */
+.badge.status-active, .badge.status-open { background-color: rgba(59, 130, 246, 0.15); color: var(--sev-info); border-color: rgba(59, 130, 246, 0.3); }
+.badge.status-investigating { background-color: rgba(245, 158, 11, 0.15); color: var(--sev-warning); border-color: rgba(245, 158, 11, 0.3); }
+.badge.status-resolved { background-color: rgba(16, 185, 129, 0.15); color: var(--sev-success); border-color: rgba(16, 185, 129, 0.3); }
+
+/* Expand Button */
+.expand-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 10px;
+  cursor: pointer;
+  padding: 4px;
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+.expand-btn:hover {
+  color: var(--primary);
+}
+
+/* Confidence Bar */
+.conf-bar {
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--primary);
+  letter-spacing: -1px;
+}
+
+/* Expandable Details */
+.alert-card-details {
+  padding: 0 16px 16px 48px; /* Indent to match content */
+  display: flex;
+  gap: 32px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+  margin-top: -8px;
+  padding-top: 16px;
+  background-color: transparent;
+  animation: slideDown 0.3s ease-out;
+}
+
+.detail-section {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.detail-section strong {
+  color: var(--text-primary);
+  margin-right: 8px;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
