@@ -1,0 +1,85 @@
+.stat-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.stat-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-title {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.stat-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.stat-glow {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 1;
+  opacity: 0.15;
+  transition: opacity 0.3s ease;
+}
+
+/* Card Types */
+.stat-total .stat-icon-wrapper { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.stat-total .stat-glow { background: #3b82f6; }
+
+.stat-critical .stat-icon-wrapper { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+.stat-critical .stat-glow { background: #ef4444; }
+
+.stat-active .stat-icon-wrapper { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+.stat-active .stat-glow { background: #f59e0b; }
+
+.stat-resolved .stat-icon-wrapper { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.stat-resolved .stat-glow { background: #10b981; }
+
+.stat-card:hover .stat-glow {
+  opacity: 0.25;
+}

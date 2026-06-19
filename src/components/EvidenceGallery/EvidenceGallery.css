@@ -1,0 +1,93 @@
+.evidence-gallery {
+  margin-bottom: 24px;
+}
+
+.evidence-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.evidence-filters::-webkit-scrollbar {
+  height: 4px;
+}
+.evidence-filters::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.evidence-filter-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: 999px; /* Pill style */
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.evidence-filter-btn:hover {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+.evidence-filter-btn.active {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.gallery-item {
+  background-color: var(--sidebar-bg);
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+  cursor: pointer;
+  padding: 8px;
+  text-align: center;
+}
+
+.gallery-item:hover {
+  background-color: var(--card-bg);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.ev-icon {
+  font-size: 20px;
+  filter: grayscale(1) opacity(0.7);
+  transition: all 0.2s;
+}
+
+.gallery-item:hover .ev-icon {
+  filter: grayscale(0) opacity(1);
+}
+
+.ev-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}

@@ -1,0 +1,58 @@
+.custom-drone-icon-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.drone-marker {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drone-core {
+  position: relative;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  background: var(--card-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  font-size: 14px;
+}
+
+.drone-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  animation: drone-pulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+/* Severity Colors */
+.drone-critical .drone-core { border: 2px solid #ef4444; }
+.drone-critical .drone-glow { background: rgba(239, 68, 68, 0.4); box-shadow: 0 0 15px #ef4444; }
+
+.drone-high .drone-core { border: 2px solid #f97316; }
+.drone-high .drone-glow { background: rgba(249, 115, 22, 0.4); box-shadow: 0 0 15px #f97316; }
+
+.drone-medium .drone-core { border: 2px solid #eab308; }
+.drone-medium .drone-glow { background: rgba(234, 179, 8, 0.4); box-shadow: 0 0 15px #eab308; }
+
+.drone-low .drone-core { border: 2px solid #3b82f6; }
+.drone-low .drone-glow { background: rgba(59, 130, 246, 0.4); box-shadow: 0 0 15px #3b82f6; }
+
+@keyframes drone-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.4); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+}

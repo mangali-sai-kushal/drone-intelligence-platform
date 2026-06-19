@@ -1,0 +1,85 @@
+.evidence-folders {
+  display: flex;
+  flex-direction: column;
+}
+
+.folders-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.folder-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.folder-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.folder-icon {
+  font-size: 32px;
+  opacity: 0.8;
+}
+
+.folder-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.folder-title {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.folder-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.folder-count {
+  color: var(--text-secondary);
+}
+
+.folder-threat {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.threat-high, .threat-critical { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+.threat-medium { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+.folder-meta-2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.folder-status {
+  font-size: 10px;
+  color: var(--primary);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

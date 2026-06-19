@@ -1,0 +1,189 @@
+.operational-zone-map {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 400px;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.map-toggles {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.toggle-btn.active {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--primary);
+  box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.2);
+}
+
+.map-container-wrapper {
+  position: relative;
+  flex: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.leaflet-tactical-map {
+  height: 100%;
+  width: 100%;
+  background: #0a0a0a; /* Dark background matching theme */
+  z-index: 1;
+}
+
+/* Custom Drone Marker Styling */
+.custom-drone-icon {
+  background: transparent;
+  border: none;
+}
+
+.drone-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.8));
+  animation: float 3s ease-in-out infinite;
+}
+
+.drone-marker .d-icon {
+  font-size: 20px;
+}
+
+.drone-marker .d-label {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 4px;
+  border-radius: 4px;
+  margin-top: -4px;
+  font-family: 'Inter', monospace;
+}
+
+/* Hotspot Tooltips */
+.leaflet-tooltip {
+  background: rgba(10, 10, 15, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: var(--text-primary) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+  border-top-color: rgba(10, 10, 15, 0.95) !important;
+}
+
+.hotspot-tooltip {
+  min-width: 160px;
+  padding: 4px;
+}
+
+.hotspot-tooltip h4 {
+  margin: 0 0 8px 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 4px;
+}
+
+.hs-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.hs-stat span {
+  color: var(--text-secondary);
+}
+
+.hs-instruction {
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--primary);
+  text-align: center;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+/* Map Scanline Overlay Effect */
+.map-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(245, 158, 11, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 100% 4px;
+  z-index: 400; /* Above leafet map pane */
+  pointer-events: none;
+  animation: scan 8s linear infinite;
+}
+
+/* Animated Pulse CSS */
+.animated-pulse-circle {
+  animation: map-pulse 2s ease-out infinite;
+  transform-origin: center;
+}
+
+@keyframes map-pulse {
+  0% { stroke-width: 1; stroke-opacity: 1; }
+  50% { stroke-width: 8; stroke-opacity: 0.3; }
+  100% { stroke-width: 1; stroke-opacity: 0; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.text-red {
+  color: #ef4444;
+}

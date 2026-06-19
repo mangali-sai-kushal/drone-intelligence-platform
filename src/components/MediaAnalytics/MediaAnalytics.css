@@ -1,0 +1,64 @@
+.media-analytics {
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.analytics-section h4 {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.progress-row {
+  margin-bottom: 12px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+.progress-fill.warning { background: var(--sev-warning); }
+.progress-fill.critical { background: var(--sev-critical); }
+
+.zone-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.zone-tag {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.zone-tag.critical { border-color: rgba(239, 68, 68, 0.4); color: #ef4444; }
+.zone-tag.warning { border-color: rgba(245, 158, 11, 0.4); color: #f59e0b; }
