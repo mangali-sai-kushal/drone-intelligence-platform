@@ -1,0 +1,68 @@
+.timeline-card {
+  background: #071426;
+  border: 1px solid #14304e;
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.timeline-card h3 {
+  color: white;
+  margin-bottom: 25px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 30px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #103457;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -30px;
+  top: 5px;
+
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+  background: #20d7ff;
+
+  box-shadow:
+    0 0 10px #20d7ff,
+    0 0 20px #20d7ff;
+}
+
+.timeline-content h4 {
+  color: white;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.timeline-content span {
+  color: #7f8fa6;
+  font-size: 13px;
+}
+
+.timeline-content p {
+  color: #c8d6e5;
+  margin-top: 10px;
+}
+
+.timeline-content small {
+  color: #8ca0b3;
+}

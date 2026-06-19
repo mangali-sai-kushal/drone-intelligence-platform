@@ -1,0 +1,102 @@
+.navbar {
+width: 100%;
+top: 0  ;
+margin: auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+
+background: #272727;
+
+border: 1px solid #374151;
+
+border-radius: 22px;
+
+padding: 18px 30px;
+
+box-shadow:
+0 0 30px rgba(250, 204, 21, 0.08);
+position: fixed;
+
+z-index: 9999;
+}
+
+.navbar-logo h1 {
+margin: 0;
+font-size: 34px;
+font-weight: 700;
+color: #F9FAFB;
+}
+
+.navbar-logo span {
+color: #FACC15;
+}
+
+.navbar-logo p {
+margin-top: 5px;
+color: #9CA3AF;
+font-size: 12px;
+letter-spacing: 3px;
+}
+
+.navbar-links {
+display: flex;
+gap: 18px;
+}
+
+.nav-link {
+display: flex;
+align-items: center;
+gap: 10px;
+
+text-decoration: none;
+
+color: #F9FAFB;
+
+padding: 14px 22px;
+
+border-radius: 14px;
+
+transition: 0.3s ease;
+}
+
+.nav-link:hover {
+background: rgba(250, 204, 21, 0.08);
+color: #FACC15;
+}
+
+.active {
+background: rgba(250, 204, 21, 0.12);
+
+color: #FACC15;
+
+box-shadow:
+0 0 20px rgba(250, 204, 21, 0.25);
+}
+
+.navbar-right {
+display: flex;
+gap: 12px;
+}
+
+.icon-btn {
+width: 46px;
+height: 46px;
+
+border-radius: 50%;
+
+border: 1px solid #374151;
+
+background: #1F2937;
+
+color: #F9FAFB;
+
+cursor: pointer;
+
+transition: 0.3s ease;
+}
+
+.icon-btn:hover {
+border-color: #FACC15;
+color: #FACC15;
+}
