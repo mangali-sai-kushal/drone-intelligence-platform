@@ -1,0 +1,359 @@
+.fleet-operations-page {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+.fleet-operations-page.theme-dark {
+  background-color: #272727;
+  color: #ffffff;
+}
+
+.fleet-operations-page.theme-light {
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+/* Background video formatting */
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.theme-dark .background-video {
+  opacity: 0.25;
+}
+
+.theme-light .background-video {
+  opacity: 0.03; /* Barely visible in light mode to keep clean look */
+}
+
+/* Content overlay layout */
+.fleet-content-overlay {
+  position: relative;
+  z-index: 1;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Command Center Header */
+.command-center-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title-wrapper {
+  margin-bottom: 8px;
+}
+
+.tech-title {
+  font-size: 32px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.theme-dark .tech-title {
+  background: linear-gradient(90deg, #ffffff, #facc15);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
+}
+
+.theme-light .tech-title {
+  background: linear-gradient(90deg, #0f172a, #2563eb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+}
+
+.tech-subtitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 4px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid;
+}
+
+.theme-dark .tech-subtitle {
+  color: #facc15;
+  border-bottom-color: rgba(250, 204, 21, 0.3);
+}
+
+.theme-light .tech-subtitle {
+  color: #2563eb;
+  border-bottom-color: rgba(37, 99, 235, 0.3);
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 8px 0 0 0;
+}
+
+.theme-dark .system-status {
+  color: #94a3b8;
+}
+
+.theme-light .system-status {
+  color: #64748b;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+/* Header Buttons styling */
+.header-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  color: #111111;
+  background: #facc15;
+}
+
+.btn-primary:hover {
+  background: #eab308;
+  transform: translateY(-1px);
+}
+
+.theme-light .btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.theme-light .btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  border: 1px solid;
+}
+
+.theme-dark .btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: #2a2a2a;
+  color: #ffffff;
+}
+
+.theme-dark .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #444;
+}
+
+.theme-light .btn-secondary {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.theme-light .btn-secondary:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+/* Main Grid Layout for Map + Chart */
+.map-chart-grid-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.grid-left-map {
+  min-width: 0;
+}
+
+.grid-right-chart {
+  min-width: 0;
+}
+
+/* Global Glass Panel helpers */
+.glass-panel {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Add Drone Modal Overlay */
+.add-drone-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20000;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.add-drone-box {
+  width: 580px;
+  max-width: 100%;
+  background: #151515;
+  border: 1px solid #2a2a2a;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid #222;
+}
+
+.modal-header h3 {
+  font-size: 12px;
+  margin: 0;
+  font-weight: 700;
+  color: #facc15;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+/* Form Styles */
+.add-drone-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #1e1e1e;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #facc15;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .map-chart-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .command-center-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .header-right {
+    width: 100%;
+  }
+  .header-buttons {
+    width: 100%;
+  }
+  .header-buttons button {
+    flex: 1;
+    justify-content: center;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

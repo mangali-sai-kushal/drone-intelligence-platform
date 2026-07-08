@@ -1,27 +1,107 @@
 .fleet-chart-card {
-  background: linear-gradient(
-    135deg,
-    #1b1e24 0%,
-    #252932 100%
-  );
-
-  border: 1px solid rgba(244, 196, 48, 0.25);
-
-  border-radius: 16px;
-
+  display: flex;
+  flex-direction: column;
+  height: 350px;
+  border-radius: 18px;
   padding: 20px;
-
-  box-shadow:
-    0 0 0 1px rgba(244, 196, 48, 0.08),
-    0 8px 24px rgba(0, 0, 0, 0.45),
-    0 0 20px rgba(244, 196, 48, 0.08);
-
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transition: all 0.3s ease;
 }
 
-.fleet-chart-card:hover {
-  box-shadow:
-    0 0 0 1px rgba(244, 196, 48, 0.2),
-    0 12px 32px rgba(0, 0, 0, 0.5),
-    0 0 30px rgba(244, 196, 48, 0.15);
+.fleet-chart-card.theme-dark {
+  background: #151515;
+  border-color: #2a2a2a;
+}
+
+.fleet-chart-card.theme-light {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.03);
+}
+
+.chart-header {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-header h3 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-dark .chart-header h3 {
+  color: #facc15;
+}
+
+.theme-light .chart-header h3 {
+  color: #1e293b;
+}
+
+.chart-subtitle {
+  font-size: 11px;
+}
+
+.theme-dark .chart-subtitle {
+  color: #888;
+}
+
+.theme-light .chart-subtitle {
+  color: #64748b;
+}
+
+.chart-container-wrapper {
+  flex: 1;
+}
+
+/* Custom Tooltip Styling */
+.chart-tooltip-wrapper {
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chart-tooltip-wrapper.theme-dark {
+  background: #1e1e1e;
+  border-color: #333;
+  color: #ffffff;
+}
+
+.chart-tooltip-wrapper.theme-light {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.08);
+}
+
+.tooltip-title {
+  font-weight: bold;
+  margin: 0;
+}
+
+.theme-dark .tooltip-title {
+  color: #facc15;
+}
+
+.theme-light .tooltip-title {
+  color: #2563eb;
+}
+
+.tooltip-value {
+  font-weight: 500;
+}
+
+.tooltip-sub {
+  color: #888;
+  font-size: 10px;
 }

@@ -1,30 +1,350 @@
-.drone-table-container{
-  width: 90%;
-  margin-left: 30px;
-  background-color: #272727;
-  border:4px solid gray;
-  border-radius: 5px;
+.drone-table-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  width: 100%;
 }
+
+.drone-table-wrapper.theme-dark {
+  background: #151515;
+  border-color: #2a2a2a;
+}
+
+.drone-table-wrapper.theme-light {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.04);
+}
+
+.table-header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.theme-light .table-header-info {
+  border-bottom-color: #f1f5f9;
+}
+
+.table-header-info h3 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.theme-dark .table-header-info h3 {
+  color: #facc15;
+}
+
+.theme-light .table-header-info h3 {
+  color: #1e293b;
+}
+
+.count-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.theme-dark .count-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a3a3a3;
+}
+
+.theme-light .count-badge {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.table-scroll-container {
+  overflow-x: auto;
+  width: 100%;
+}
+
 .drone-table {
   width: 100%;
   border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
 }
 
 .drone-table th {
-  color: #7f8fa6;
-  text-align: left;
-  padding: 14px;
+  padding: 14px 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.theme-dark .drone-table th {
+  background: #1c1c1c;
+  color: #8e8e8e;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.theme-light .drone-table th {
+  background: #f8fafc;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .drone-table td {
-  padding: 16px;
-  color: white;
+  padding: 14px 18px;
+  vertical-align: middle;
+  transition: background-color 0.2s ease;
 }
 
-.drone-table tr {
-  border-bottom: 1px solid #14304e;
+.theme-dark .drone-table td {
+  color: #e5e5e5;
+  border-bottom: 1px solid #222;
 }
 
-.drone-table tr:hover {
-  background: rgba(255,255,255,.03);
+.theme-light .drone-table td {
+  color: #334155;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.drone-row {
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-dark .drone-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.theme-light .drone-row:hover {
+  background: #f8fafc;
+}
+
+.theme-dark .selected-row {
+  background: rgba(250, 204, 21, 0.05) !important;
+}
+
+.theme-light .selected-row {
+  background: rgba(37, 99, 235, 0.04) !important;
+}
+
+.drone-id {
+  font-family: monospace;
+  font-weight: bold;
+}
+
+.theme-dark .drone-id {
+  color: #facc15;
+}
+
+.theme-light .drone-id {
+  color: #2563eb;
+}
+
+/* Name and Model cell */
+.name-model-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.drone-name {
+  font-size: 13.5px;
+}
+
+.drone-model {
+  font-size: 10px;
+  color: #888;
+}
+
+/* Pilot and Mission cell */
+.pilot-mission-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.drone-pilot {
+  font-weight: 500;
+}
+
+.drone-mission {
+  font-size: 11px;
+  color: #888;
+}
+
+/* Status badge styling */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Status Badge Colors */
+.badge-active {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.badge-idle {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-maintenance {
+  background: rgba(249, 115, 22, 0.12);
+  color: #f97316;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.badge-offline {
+  background: rgba(156, 163, 175, 0.12);
+  color: #9ca3af;
+  border: 1px solid rgba(156, 163, 175, 0.2);
+}
+
+/* Battery cells */
+.battery-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 90px;
+}
+
+.battery-bar-container {
+  height: 5px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.theme-light .battery-bar-container {
+  background: #e2e8f0;
+}
+
+.battery-bar {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.battery-text {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-family: monospace;
+}
+
+/* Signal Strength cell */
+.signal-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 95px;
+}
+
+.signal-bar-indicators {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.sig-bar {
+  width: 3px;
+  border-radius: 1px;
+  transition: background-color 0.2s ease;
+}
+
+.signal-text {
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Coordinates GPS tag */
+.coordinates-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: monospace;
+  font-size: 10.5px;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.theme-dark .coordinates-tag {
+  background: rgba(255, 255, 255, 0.04);
+  color: #a3a3a3;
+}
+
+.theme-light .coordinates-tag {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Inline icon adjustments */
+.inline-icon {
+  opacity: 0.7;
+}
+
+.hours-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: monospace;
+}
+
+/* Inspect Action Button */
+.btn-inspect {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-dark .btn-inspect {
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  color: #facc15;
+}
+
+.theme-dark .btn-inspect:hover {
+  background: rgba(250, 204, 21, 0.1);
+  border-color: #facc15;
+}
+
+.theme-light .btn-inspect {
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  color: #2563eb;
+}
+
+.theme-light .btn-inspect:hover {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.empty-row {
+  text-align: center;
+  padding: 40px !important;
+  color: #888;
+  font-style: italic;
+  font-size: 14px;
 }
