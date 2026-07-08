@@ -11,6 +11,9 @@ import Navbar from './components/Navbar/Navbar'
 import Dashboard from './pages/Dashboard/Dashboard'
 import { Route,Routes } from 'react-router-dom'
 import FleetOperations from './pages/FleetOperations/FleetOperations'
+import Alerts from './pages/Alerts/Alerts'
+import Media from './pages/Media/Media'
+import Logs from './pages/Logs/Logs'
 const App = () => {
 
  
@@ -22,7 +25,10 @@ const App = () => {
         <Route path="/" element={<LandingPage />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path='/FleetOperations' element={<FleetOperations/>}></Route>
-      
+        <Route path='Alerts' element={<Alerts/>}></Route>
+              <Route path='Media' element={<Media/>}></Route>
+        <Route path='Logs' element={<Logs/>}></Route>
+
       </Routes>
    </>
   )

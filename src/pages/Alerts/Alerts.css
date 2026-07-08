@@ -1,19 +1,20 @@
 :root {
-  --bg-color: #050505;
-  --sidebar-bg: #0a0a0a;
-  --card-bg: #111111;
-  --surface-secondary: #171717;
-  --border-color: #2a2a2a;
+  --bg-color: #272727;
+  --sidebar-bg: #211f1f;
+  --card-bg: #211f1f;
+  --surface-secondary: #1e293b;
+  --border-color: #1f2a40;
+
   --text-primary: #ffffff;
-  --text-secondary: #9ca3af;
-  
+  --text-secondary: #94a3b8;
+
+  --primary: #facc15;
+  --primary-hover: #fde047;
+
   --sev-critical: #ef4444;
   --sev-warning: #f59e0b;
   --sev-info: #3b82f6;
-  --sev-success: #10b981;
-  
-  --primary: #f59e0b;
-  --primary-hover: #fbbf24;
+  --sev-success: #22c55e;
 }
 
 .alerts-page {
@@ -40,7 +41,7 @@
   z-index: 1;
   padding: 32px;
   min-height: 100vh;
-  background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95));
+  background: #272727;
   display: flex;
   flex-direction: column;
 }
